@@ -4,24 +4,21 @@
 
 **A place to run your own dynamic programming code, watch it think, and find the input where it goes wrong.**
 
-<h3 align="center"><a href="https://dp-lens.amplify.app">🚀 Open the live demo: dp-lens.amplify.app</a></h3>
+[![Live Demo](https://img.shields.io/badge/%E2%96%B6%20LIVE%20DEMO-dp--lens.amplify.app-6C5CE7?style=for-the-badge)](https://dp-lens.amplify.app)
 
-<p align="center">
-  <a href="#how-to-navigate-dp-lens"><b>🧭 How to navigate</b></a>
-  &nbsp;·&nbsp;
-  <a href="#features"><b>✨ Features</b></a>
-  &nbsp;·&nbsp;
-  <a href="#installation-and-setup"><b>🛠 Installation / setup</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://dp-lens.amplify.app"><b>▶ Live demo</b></a>
-</p>
+[![How to Navigate](https://img.shields.io/badge/How%20to%20Navigate-A29BFE?style=for-the-badge)](README.md#how-to-navigate-dp-lens)
+[![Features](https://img.shields.io/badge/Features-74B9FF?style=for-the-badge)](README.md#features)
+[![Setup](https://img.shields.io/badge/Installation%20%2F%20Setup-55EFC4?style=for-the-badge&labelColor=444)](docs/SETUP.md)
+[![How it works](https://img.shields.io/badge/How%20it%20works-FFB8D1?style=for-the-badge)](docs/HOW_IT_WORKS.md)
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
-![Pyodide](https://img.shields.io/badge/Python%20in%20the%20browser-Pyodide-FFD43B?logo=python&logoColor=black)
-![AWS Amplify](https://img.shields.io/badge/AWS-Amplify-FF9900?logo=awsamplify&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-green)
+<sub>Buttons not showing? [Live demo](https://dp-lens.amplify.app) · [How to navigate](README.md#how-to-navigate-dp-lens) · [Features](README.md#features) · [Setup](docs/SETUP.md)</sub>
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![Pyodide](https://img.shields.io/badge/Python%20in%20the%20browser-Pyodide-FFD43B?logo=python&logoColor=black)](https://pyodide.org)
+[![AWS Amplify](https://img.shields.io/badge/AWS-Amplify-FF9900?logo=awsamplify&logoColor=white)](https://aws.amazon.com/amplify/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 <img src="docs/screenshot.png" alt="DP Lens showing a House Robber solution that fails on the input [1, 0, 0, 1]" width="900">
 
