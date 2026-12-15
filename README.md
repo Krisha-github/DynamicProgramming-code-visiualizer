@@ -4,13 +4,17 @@
 
 **A place to run your own dynamic programming code, watch it think, and find the input where it goes wrong.**
 
-[![Live Demo](https://img.shields.io/badge/%E2%96%B6%20LIVE%20DEMO-dp--lens.amplify.app-6C5CE7?style=for-the-badge)](https://dp-lens.amplify.app)
+<h3 align="center"><a href="https://dp-lens.amplify.app">🚀 Open the live demo: dp-lens.amplify.app</a></h3>
 
-[![How to Navigate](https://img.shields.io/badge/How%20to%20Navigate-A29BFE?style=for-the-badge)](#how-to-navigate-dp-lens)
-[![Features](https://img.shields.io/badge/Features-74B9FF?style=for-the-badge)](#features)
-[![Setup](https://img.shields.io/badge/Installation%20%2F%20Setup-55EFC4?style=for-the-badge&labelColor=444)](#installation-and-setup)
-
-[Live demo](https://dp-lens.amplify.app) · [How to navigate](#how-to-navigate-dp-lens) · [Features](#features) · [Setup](#installation-and-setup)
+<p align="center">
+  <a href="#how-to-navigate-dp-lens"><b>🧭 How to navigate</b></a>
+  &nbsp;·&nbsp;
+  <a href="#features"><b>✨ Features</b></a>
+  &nbsp;·&nbsp;
+  <a href="#installation-and-setup"><b>🛠 Installation / setup</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://dp-lens.amplify.app"><b>▶ Live demo</b></a>
+</p>
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
