@@ -48,6 +48,8 @@ It is not limited to a handful of built-in problems with fixed animations. Whate
 
 Everything runs client-side. Your code is executed by [Pyodide](https://pyodide.org) (Python compiled to WebAssembly) inside a background Web Worker, so it is never sent to a server and an infinite loop cannot freeze the page.
 
+SEE THE DEMO VIDEO ON YOUTUBE: https://www.youtube.com/watch?v=Kw1OvYropvA&t=3s
+
 ## Features
 
 **Check my solution.** Paste a problem link and your Python solution, and DP Lens runs it against a reference on edge cases, many random inputs and a few large inputs. When it finds a disagreement it shrinks the input to something small enough to work out by hand. If your answers match a well-known wrong idea, such as a greedy choice where one does not work, it names that idea and explains why it fails. It also reports solutions that are too slow, and for recursive code it points out when the same states are being solved repeatedly.
