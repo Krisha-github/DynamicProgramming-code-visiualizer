@@ -48,7 +48,8 @@ export function CheckLab({ signedIn }: { signedIn: boolean }) {
   const known = found?.problem ?? null;
   const extra = known ? extras[known.id] : null;
   const guess = !found ? detectFromCode(code) : null;
-  const revealed = hints >= (known ? 4 : 1);
+  const useOwn = !!(known && ownCorrect.trim());
+  const revealed = useOwn || hints >= (known ? 4 : 1);
 
   function clear() {
     setVerdict(null);
@@ -73,7 +74,7 @@ export function CheckLab({ signedIn }: { signedIn: boolean }) {
     setBusy("Loading Python…");
     try {
       // The loop version of the reference is the judge: it copes with large inputs.
-      const reference = known ? known.table : ownCorrect;
+      const reference = useOwn ? ownCorrect : known ? known.table : ownCorrect;
       if (!reference.trim()) throw new Error("This problem is not in the library. Paste a correct solution to compare against.");
       const v = await search(
         {
@@ -86,7 +87,7 @@ export function CheckLab({ signedIn }: { signedIn: boolean }) {
       if (v.status === "failed") {
         setBusy("Tracing both solutions…");
         const call = (entry: string) => `${entry}(*${v.args})`;
-        const shown = known && v.recursive ? known.memo : reference;
+        const shown = known && !useOwn && v.recursive ? known.memo : reference;
         const mine = v.script ? await runPython(code, "", v.stdin) : await runPython(code, call(v.mine), "");
         const theirs = await runPython(shown, call(v.theirs), "");
         setTraces({ id: Date.now(), mine, correct: theirs, correctCode: shown });
@@ -148,15 +149,13 @@ export function CheckLab({ signedIn }: { signedIn: boolean }) {
 
         <Editor value={code} onChange={setCode} onRun={check} />
 
+        <label>{known ? "Your own correct solution, optional (replaces the built-in one)" : "Correct solution (same arguments as yours)"}
+          <textarea rows={known ? 4 : 6} spellCheck={false} value={ownCorrect} onChange={(e) => setOwnCorrect(e.target.value)} />
+        </label>
         {!known && (
-          <>
-            <label>Correct solution (same arguments as yours)
-              <textarea rows={6} spellCheck={false} value={ownCorrect} onChange={(e) => setOwnCorrect(e.target.value)} />
-            </label>
-            <label>One example call
-              <input value={ownCall} spellCheck={false} placeholder="solve([2, 7, 9], 5)" onChange={(e) => setOwnCall(e.target.value)} />
-            </label>
-          </>
+          <label>One example call
+            <input value={ownCall} spellCheck={false} placeholder="solve([2, 7, 9], 5)" onChange={(e) => setOwnCall(e.target.value)} />
+          </label>
         )}
         <label>Your own test inputs, optional, one per line ({known ? argText(`(${known.example.slice(known.example.indexOf("(") + 1, -1)},)`) : "arguments only"})
           <textarea rows={3} spellCheck={false} value={tests} onChange={(e) => setTests(e.target.value)} />
@@ -180,7 +179,7 @@ export function CheckLab({ signedIn }: { signedIn: boolean }) {
         {verdict?.status === "passed" && (
           <div className="verdict good">
             <h2>No difference found</h2>
-            <p>This test case passes!</p>
+            <p>Your code matched on {verdict.tried} inputs: {verdict.counts.fixed} edge cases and your tests, {verdict.counts.random} random and {verdict.counts.large} large.</p>
             <p className="hint">These are DP Lens tests, not the judge’s hidden tests, so still submit there.</p>
           </div>
         )}
@@ -212,9 +211,9 @@ export function CheckLab({ signedIn }: { signedIn: boolean }) {
           </>
         )}
 
-        {hints > 0 && traces && (
+        {(hints > 0 || useOwn) && traces && (
           <div className="idea">
-            {known && (
+            {known && !useOwn && (
               <dl>
                 <dt>State</dt><dd>{known.state}</dd>
                 {hints > 1 && <><dt>Choice</dt><dd>{known.choice}</dd></>}

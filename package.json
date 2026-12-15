@@ -10,7 +10,10 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
     "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-amplifygen3/db-js": "^1.0.0",
+    "@aws-amplifygen3/postgrest-js": "^1.0.0",
     "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-python": "^6.2.1",
     "@codemirror/language": "^6.13.1",
